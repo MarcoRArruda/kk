@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra você</title>
+<meta name="claude:search" content="Uma carta longa e pessoal escrita numa folha de papel, sob um céu noturno estrelado. A pessoa só lê, de cima a baixo, uma carta de amor sincera com saudação e assinatura. Parece uma carta escrita à mão aberta à noite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, sincere; the words do the work.
+   IDEA: one long letter on paper, opened at night under the stars.
+   PICTURE: starry sky with a low moon, the paper sheet rising out of it and running down the page.
+   COLOUR and TYPE: deep night indigo, warm paper, one soft rose accent. Caveat handwriting for greeting and signature, Cormorant Garamond for the long text so it stays easy to read.
+   LAYOUT: short sky band, then one centred sheet under 680px; the sky continues faintly behind it to the end. */
+:root{color-scheme:dark;--n1:#0a0e24;--n2:#18174a;--n3:#3b2860;--paper:#f7f0e3;--pen:#2c2440;--rose:#9a3557;--pink:#f292ad;--soft:#b9b3d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--n1);color:var(--paper)}
+body{font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;height:clamp(300px,46vh,440px);background:radial-gradient(90% 70% at 50% 100%,var(--n3) 0%,transparent 70%),linear-gradient(180deg,var(--n1),var(--n2));overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;right:12%;top:18%;width:clamp(52px,8vw,84px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffaf0,#efe2c4 60%,#d9c8a4);box-shadow:0 0 60px 14px rgba(255,240,205,.18)}
+.sky h1{position:absolute;left:0;right:0;top:40%;margin:0;padding:0 18px;text-align:center;font:italic 600 clamp(38px,7vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--paper);text-wrap:balance}
+.sky .when{position:absolute;left:0;right:0;top:calc(40% + clamp(52px,8vw,80px));text-align:center;color:var(--soft);font-size:15px}
+</style>
+<header class="sky">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <h1 id="title">Pra você</h1>
+  <div class="when" id="when"></div>
+</header>
+
+<style>
+.desk{background:linear-gradient(180deg,var(--n2),var(--n1) 40%);padding:0 max(4vw,12px) clamp(48px,8vw,96px)}
+.sheet{position:relative;max-width:680px;margin:-90px auto 0;background:var(--paper);color:var(--pen);border-radius:4px;padding:clamp(32px,7vw,72px) clamp(22px,7vw,72px) clamp(40px,7vw,72px);box-shadow:0 40px 90px rgba(0,0,0,.55);background-image:linear-gradient(180deg,rgba(255,255,255,.5),transparent 160px);animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.draft{margin:0 0 22px;font-size:13px;color:var(--rose);background:rgba(154,53,87,.08);padding:8px 12px;border-radius:6px}
+.hello{font:600 clamp(32px,6vw,40px)/1.1 Caveat,cursive;color:var(--rose);margin:0 0 22px}
+.body p{font:500 clamp(19px,2.6vw,21px)/1.7 "Cormorant Garamond",Georgia,serif;margin:0 0 1.1em;text-wrap:pretty}
+.body p:first-child::first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;color:var(--rose);font-weight:600}
+.bye{margin-top:34px;text-align:right;font:500 22px/1.4 "Cormorant Garamond",Georgia,serif;font-style:italic}
+.sign{display:block;font:600 clamp(36px,6vw,44px)/1.1 Caveat,cursive;color:var(--rose);margin-top:4px}
+.ps{margin-top:36px;padding-top:20px;border-top:1px dashed rgba(44,36,64,.25);font:500 19px/1.6 "Cormorant Garamond",Georgia,serif}
+.ps b{font-family:Caveat,cursive;font-size:24px;color:var(--rose);font-weight:600;margin-right:6px}
+.foot{text-align:center;font-size:13px;color:#6f6a8f;margin-top:28px}
+</style>
+<main class="desk">
+  <article class="sheet">
+    <p class="draft" id="draft" hidden>Texto de exemplo — troque pelo seu antes de enviar.</p>
+    <p class="hello" id="hello"></p>
+    <div class="body" id="body"></div>
+    <div class="bye"><span id="bye"></span><span class="sign" id="sign"></span></div>
+    <div class="ps" id="ps" hidden></div>
+  </article>
+  <div class="foot">com aperto no coração, mas visando o seu melhor</div>
+</main>
+
+<script>
+{
+/* ================= EDITE AQUI ================= */
+const NOME = "Isa";               // nome dela; vazio = "Pra você"
+const RASCUNHO = false;         // mude para false quando o texto for o seu
+const SAUDACAO = "Oi, meu amor,";
+const DESPEDIDA = "Com tudo o que eu sinto,";
+const ASSINATURA = "Marco";
+const PS = "";                 // opcional: um P.S. no final
+const DATA = "9 de dezembro de 2026";
+
+// Escreva tudo aqui. Deixe uma linha em branco entre um parágrafo e outro.
+const TEXTO = `
+Eu tenho muita coisa pra te falar amanhã, mas não sei se vou conseguir, tenho medo de acabar chorando e pa, então vou falar algumas coisas aqui pra caso falte amanhã.
+
+Sei que eu me apeguei rapido, talvez na hora errada pra você, mas o que eu sinto por você é real, mesmo sem intenção você mudou minha vida pra melhor, virei uma pessoa melhor e tals. Agradeço muito por isso.
+
+Já falei varias vezes, mesmo que você pense diferente, mas eu não ligo de ficar mal, você é a primeira pessoa que eu sinto algo de verdade, ja tive varios lances e normalmente eu só sumia depois da primeira ficada, mas com você foi diferente, sei la, tive vontade de ficar, de algo de verdade. Você deixou bem claro desde o inicio que não sentia o mesmo por mim, mas eu queria de verdade tentar te fazer esquecer as coisas passadas, mostrar que posso ser alguém diferente, te dar um amor verdadeiro e pa.
+
+Infelizmente não consegui, vou tentar, mas pelo que você fala acho dificil mudar algo na nossa conversa amanhã, então quero que saiba pra caso não de certo: você é uma pessoa muito especial na minha vida, ano passado eu passei por muitos problemas, perdi alguém que era pra eu ver crescendo e umas outras coisas aí, e você me fez esquecer de todos os problemas que eu tinha, me fazia dormir tranquilo, ter vontade de sair do meu canto pra ver alguém, deve ser por isso que inicialmente me apaixonei. Independente do que acontecer amanhã, não vou deixar de te amar muito, é algo muito especial pra mim apresentar pra minha família e principalmente eles gostarem da pessoa, por isso você foi a primeira. Agradeço também pelos seus pais me aceitarem aí, me senti realmente especial por um tampo, muito obrigado.
+
+Não vou te pedir pra ficar porque quero o melhor pra você, mesmo que isso me faça mal por um tempo, então caso de tudo errado, quero realmente te agradecer por tudo, os planos que falei no ultimo site eram reais, seria lindo viver isso com você. Queria de verdade poder te fazer bem a ponto de sentir algo, tentei meu maximo e infelizmente ainda não consegui, espero que pelo menos tenha sido bom pra você esse tempo que a gente ficou juntos. Eu amo você independente do que aconteça.
+`;
+/* ============================================== */
+
+const $=id=>document.getElementById(id);
+$("title").textContent=NOME?`Pra ${NOME}`:"Pra você";
+document.title=$("title").textContent;
+$("draft").hidden=!RASCUNHO;
+$("hello").textContent=SAUDACAO;
+$("bye").textContent=DESPEDIDA;
+$("sign").textContent=ASSINATURA;
+$("when").textContent=DATA;
+const body=$("body");
+TEXTO.trim().split(/\n\s*\n/).forEach(t=>{const p=document.createElement("p");p.textContent=t.replace(/\s*\n\s*/g," ").trim();body.appendChild(p)});
+if(PS.trim()){const ps=$("ps");ps.hidden=false;const b=document.createElement("b");b.textContent="P.S.";ps.append(b,document.createTextNode(PS.trim()))}
+
+const cv=$("dust"),ctx=cv.getContext("2d");
+function draw(){
+  const r=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,W,H);
+  let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const n=Math.round(W*H/2600);
+  for(let k=0;k<n;k++){
+    const x=rnd()*W,y=rnd()*H,z=rnd();
+    ctx.globalAlpha=.2+z*.7;ctx.fillStyle=z>.93?"#ffe9c7":"#ffffff";
+    ctx.beginPath();ctx.arc(x,y,z>.97?1.6:z*.9+.3,0,7);ctx.fill();
+  }
+}
+const ro=new ResizeObserver(draw);ro.observe(cv);
+}
+</script>
+</body>
+</html>
